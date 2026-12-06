@@ -14,7 +14,7 @@ app.use(methodOverride('_method'));
 
 
 
-let port = 8080;
+let port =  8080;
 
 
 
@@ -60,11 +60,14 @@ let posts = [
 
 //-----------------------------------------------------------
 
-app.get("/posts", (req, res) => {
-  res.render("index.ejs", {posts});
+// Redirect root URL to /posts
+app.get("/", (req, res) => {
+  res.redirect("/posts");
 });
-
-
+// Index Route
+app.get("/posts", (req, res) => {
+  res.render("index.ejs", { posts });
+});
 
 //-------------------------------------------------------------
 
@@ -136,3 +139,9 @@ app.listen(port, ()=>{
 //   res.redirect("/posts");
 // }); 
  
+
+
+
+
+// Export for Vercel
+module.exports = app;
